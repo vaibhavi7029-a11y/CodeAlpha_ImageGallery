@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Aurelia — a curated, responsive image gallery built with HTML, CSS and JavaScript.">
+  <title>Aurelia — Visual Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Aurelia home"><span class="brand-mark">a.</span><span>AURELIA<span class="brand-sub">VISUAL JOURNAL</span></span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a class="nav-link active" href="#gallery">Discover</a><a class="nav-link" href="#about">About</a></nav>
+    <a class="header-cta" href="#gallery">Explore collection <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A COLLECTION OF MOMENTS · VOL. 01</p>
+        <h1>See the world<br><em>in a different light.</em></h1>
+        <p class="hero-description">A little corner of the internet for beautiful places, fleeting moments, and the art of looking closer.</p>
+        <a class="discover-link" href="#gallery">Discover the gallery <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Featured landscape photograph">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=90" alt="Mountain lake reflecting a dramatic alpine landscape">
+        <div class="hero-art-caption"><span>01 / 04</span><span>THE QUIET OUTDOORS</span></div>
+        <span class="hero-stamp">CURATED<br>WITH CARE</span>
+      </div>
+      <div class="hero-index"><span>SCROLL TO EXPLORE</span><span class="index-rule"></span><span>01 — 12</span></div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>perspective.</em></h2></div>
+        <p class="section-note">A curated selection of scenes<br>worth pausing for.</p>
+      </div>
+      <div class="gallery-toolbar">
+        <div class="filter-list" role="group" aria-label="Filter images by category">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All works <span>12</span></button>
+          <button class="filter-btn" data-filter="nature" aria-pressed="false">Nature</button>
+          <button class="filter-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+          <button class="filter-btn" data-filter="travel" aria-pressed="false">Travel</button>
+          <button class="filter-btn" data-filter="portraits" aria-pressed="false">Portraits</button>
+          <button class="filter-btn" data-filter="favourites" aria-pressed="false">♡ Saved</button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search the collection..." aria-label="Search images"></label>
+      </div>
+      <div class="gallery-meta"><span id="resultCount">12 PHOTOGRAPHS</span><span>SELECT AN IMAGE TO VIEW</span></div>
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>✳</span><h3>No moments found.</h3><p>Try another search or choose a different category.</p><button id="resetFilters" class="text-button">Clear filters ↗</button></div>
+    </section>
+
+    <section class="quote-section" id="about"><span class="quote-mark">“</span><blockquote>Photography is the pause button<br>for the beautiful things in life.</blockquote><p>THE AURELIA PHILOSOPHY</p></section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#">AURELIA<span>© 2026</span></a><p>Made to celebrate the art of seeing.</p><a href="#gallery">BACK TO TOP ↑</a></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="closeLightbox" aria-label="Close image viewer">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="prevImage" aria-label="Previous image">‹</button>
+    <div class="lightbox-content"><img id="lightboxImage" src="" alt=""><div class="lightbox-info"><div><p id="lightboxCategory"></p><h3 id="lightboxTitle"></h3></div><span id="lightboxCounter"></span></div></div>
+    <button class="lightbox-arrow lightbox-next" id="nextImage" aria-label="Next image">›</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
